@@ -1,15 +1,40 @@
+{% extends 'blog/base.html' %}
+
 {% block page_title %}
-<h2>{{ postagem.titulo }}</h2>
-{% endblock page_title %}
+    <h2>{{ postagem.titulo }}</h2>
+{% endblock %}
+
+{% block page_header %}
+    <h1>{{ postagem.titulo }}</h1>
+{% endblock %}
+
+{% block sidebar %}
+    {% include 'blog/sidebar.html' %}
+{% endblock %}
 
 {% block page_content %}
-<small>
-    {{ postagem.criado_em.date }} | Categoria:
-    {% for categoria in postagem.categorias.all %}
-    <a  href="{% url 'blog.categoria' categoria.slug %}">
-        {{ categoria.nome }}
-    </a>
-    {% endfor %}       
-</small>
-<p>{{ postagem.corpo | linebreaks }}</p>
-{% endblock page_content %}
+    <small>
+        {{ postagem.criado_em|date:"d/m/Y" }} | Categorias:
+        {% for categoria in postagem.categorias.all %}
+            <a href="{% url 'blog_categoria' categoria.nome %}">{{ categoria.nome }}</a>{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </small>
+    <p>{{ postagem.conteudo|linebreaks }}</p>
+
+    <hr>
+    <h4>Comentários</h4>
+    {% for comentario in comentarios %}
+        <p><strong>{{ comentario.autor }}</strong> disse:</p>
+        <p>{{ comentario.corpo|linebreaks }}</p>
+        <hr>
+    {% empty %}
+        <p>Sem comentários ainda.</p>
+    {% endfor %}
+
+    <h4>Deixe um comentário:</h4>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar</button>
+    </form>
+{% endblock %}

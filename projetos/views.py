@@ -9,4 +9,3 @@ def detalhe(request, pk):
     projeto = get_object_or_404(Projeto, pk=pk)
     return render(request, 'projetos/detalhe.html', {'projeto': projeto})
 
-

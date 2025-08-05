@@ -1,0 +1,8 @@
+<div class="sidebar">
+    <h4>Categorias</h4>
+    <ul>
+        {% for categoria in categorias %}
+            <li><a href="{% url 'blog_categoria' categoria.nome %}">{{ categoria.nome }}</a></li>
+        {% endfor %}
+    </ul>
+</div>

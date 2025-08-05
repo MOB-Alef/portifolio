@@ -1,35 +1,33 @@
-{% extends 'blog_base.html' %}
+{% extends 'blog/base.html' %}
 
 {% block page_title %}
-<h2>Postagem do blog</h2>
-{% endblock page_title %}
+    <h2>Postagens do Blog</h2>
+{% endblock %}
 
 {% block page_header %}
     <h1>Blog</h1>
     <p>Bem-vindo ao nosso blog! Aqui você encontrará as últimas novidades e artigos interessantes.</p>
-{% endblock page_header %}
+{% endblock %}
 
 {% block sidebar %}
     {% include 'blog/sidebar.html' %}
-{% endblock sidebar %}
+{% endblock %}
 
 {% block page_content %}
-    {% block post %}
-        {% for post in postagem %}
+    {% for post in postagens %}
+        <div class="postagem">
             <h3>
-                <a href="{% url 'blog.detalhe' post.pk %}">
-                    {{ post.titulo }}
-                </a>
+                <a href="{% url 'blog_detalhe' post.pk %}">{{ post.titulo }}</a>
             </h3>
             <small>
-                {{ post.criado_em|date:"d/m/Y" }} | Categoria:
+                {{ post.criado_em|date:"d/m/Y" }} | Categorias:
                 {% for categoria in post.categorias.all %}
-                    <a href="{% url 'blog.categoria' categoria.slug %}">
-                        {{ categoria.nome }}
-                    </a>
+                    <a href="{% url 'blog_categoria' categoria.nome %}">{{ categoria.nome }}</a>{% if not forloop.last %}, {% endif %}
                 {% endfor %}
             </small>
-            <p>{{ post.corpo|slice:":400" }}...</p>
-        {% endfor %}
-    {% endblock post %}
-{% endblock page_content %}
+            <p>{{ post.conteudo|truncatechars:400 }}</p>
+        </div>
+    {% empty %}
+        <p>Nenhuma postagem encontrada.</p>
+    {% endfor %}
+{% endblock %}

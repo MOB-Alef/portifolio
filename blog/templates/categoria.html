@@ -1,5 +1,27 @@
-{% exterds 'blog/index.html' %}
+{% extends 'blog/base.html' %}
 
 {% block page_title %}
-<h2>{{ categoria }}</h2>
-{% endblock page_title %}
+    <h2>Categoria: {{ categoria }}</h2>
+{% endblock %}
+
+{% block page_header %}
+    <h1>Postagens na categoria "{{ categoria }}"</h1>
+{% endblock %}
+
+{% block sidebar %}
+    {% include 'blog/sidebar.html' %}
+{% endblock %}
+
+{% block page_content %}
+    {% for post in postagens %}
+        <div class="postagem">
+            <h3>
+                <a href="{% url 'blog_detalhe' post.pk %}">{{ post.titulo }}</a>
+            </h3>
+            <small>{{ post.criado_em|date:"d/m/Y" }}</small>
+            <p>{{ post.conteudo|truncatechars:400 }}</p>
+        </div>
+    {% empty %}
+        <p>Nenhuma postagem encontrada nessa categoria.</p>
+    {% endfor %}
+{% endblock %}

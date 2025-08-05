@@ -9,7 +9,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('projetos/', include('projetos.urls')),
     path('blog/', include('blog.urls')),
-
+    path('contas/', include('contas.urls')),
 ]
 
 if settings.DEBUG:

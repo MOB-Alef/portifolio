@@ -1,6 +1,6 @@
 from django import forms
 
-class Cometarioform(forms.Form):
+class Comentarioform(forms.Form):
     nome = forms.CharField(
         max_length=60,
         widget=forms.TextInput(
